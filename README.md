@@ -75,7 +75,7 @@ The exit code is 1 if somebody leaves the folder.
 
 `bench/engine.mjs` makes random folders and names, with dots, spaces, tildes and one to three slashes in a row. The real functions join them, and the tool has to make the same path, letter by letter. The four checks run in Python too.
 
-In the last large run that was 500,000 pairs for each way, 7,000,000 paths, with no difference. The runs before it found that Ruby keeps all slashes at the front until `..` takes the first part away, and that Python keeps exactly two. Every push asks 2,800,000 new ones on GitHub.
+In the last large run that was 500,000 pairs for each way, 7,000,000 paths, with no difference. The runs before it found that Ruby keeps all slashes at the front until `..` takes the first part away, and that Python keeps exactly two. Every push asks 2,800,000 new ones on GitHub, and Java 17 besides 21: if the name is nothing but slashes, `new File` leaves a slash at the end in 17 and none in 21. Both lead to the folder itself.
 
 ## Limits
 

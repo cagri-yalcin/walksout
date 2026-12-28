@@ -43,7 +43,9 @@ jobs:
           python3 --version; build/py/bin/pip list 2>/dev/null | grep -i werkzeug
           php --version | head -1; ruby --version; node --version; go version; java --version | head -1; dotnet --list-runtimes; rustc --version
       - name: Random folders and names, new ones on every push
-        run: node bench/engine.mjs 200000 "$GITHUB_RUN_NUMBER"
+        run: PATH="$JAVA_HOME_21_X64/bin:$PATH" node bench/engine.mjs 200000 "$GITHUB_RUN_NUMBER"
+      - name: Java 17
+        run: PATH="$JAVA_HOME_17_X64/bin:$PATH" JAVA_17=1 node bench/engine.mjs 200000 "$GITHUB_RUN_NUMBER" java
 
   page:
     name: the page in Chromium
