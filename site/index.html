@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WalksOut: does the file name leave the folder?</title>
+<meta name="description" content="A folder and a file name are put together. In Python, Java, C#, Rust, Node.js and Ruby, a name that begins with a slash throws the folder away. See what becomes of yours.">
+<meta property="og:title" content="You joined two paths. The first one is gone.">
+<meta property="og:description" content="See what fourteen ways to join a folder and a file name make of them, and which checks notice.">
+<meta property="og:image" content="https://cagri-yalcin.github.io/walksout/card.png">
+<meta property="og:url" content="https://cagri-yalcin.github.io/walksout/">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 3h6l2 2h8v9H0z' fill='%23e8b25c'/%3E%3Cpath d='M7 8h9v3H7z' fill='%232a1606'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/epilogue.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>You joined two paths. The first one is gone.</h1>
+  <p class="lead">Your program keeps its files in one folder and adds the name that somebody sent. If the name begins with a slash, half of the usual functions forget the folder. If it climbs up with <code>..</code>, nearly all of them walk out of it.</p>
+</header>
+<main>
+  <form id="ask">
+    <div class="folder"><label for="folder">Your folder</label><input id="folder" spellcheck="false" autocapitalize="off" autocomplete="off"></div>
+    <div class="name"><label for="name">The name that was sent</label><input id="name" spellcheck="false" autocapitalize="off" autocomplete="off"></div>
+    <p class="try">Or try
+      <button type="button" data-n="../other/a.txt">two dots</button>
+      <button type="button" data-n="../files-old/a.txt">a folder with nearly the same name</button>
+      <button type="button" data-n="~/a.txt">the home folder</button>
+      <button type="button" data-n="report..pdf">a harmless name</button>
+    </p>
+  </form>
+  <section class="first" aria-labelledby="answer">
+    <h2 id="answer" aria-live="polite"></h2>
+    <div id="found"></div>
+  </section>
+  <section id="check" aria-labelledby="notice">
+    <h2 id="notice">Would your check notice?</h2>
+    <p>These checks are often written behind <code>os.path.join</code>. In other languages they look alike.</p>
+    <table>
+      <thead><tr><th scope="col">Check</th><th scope="col">This name</th></tr></thead>
+      <tbody id="checks"></tbody>
+    </table>
+  </section>
+  <noscript><p>This page works the paths out in your browser and needs JavaScript for it.</p></noscript>
+
+  <section aria-labelledby="fix">
+    <h2 id="fix">What to do</h2>
+    <ul>
+      <li><strong>Best: do not use the name at all.</strong> Give every file a number or a random name of your own, and keep the name that was sent in the database, only to show it.</li>
+      <li><strong>Else clean the path first, then look where it leads.</strong> It has to begin with the folder <em>and a slash</em>. Without the slash, <code>/srv/files-old</code> counts as <code>/srv/files</code>.</li>
+      <li><strong>In Flask</strong> use <code>send_from_directory</code>, or <code>safe_join</code> from Werkzeug. The second one gives back <code>None</code> if the name leads out, so look for that.</li>
+      <li><strong>If somebody else can put links into the folder</strong>, for example by unpacking an archive, cleaning the text is not enough. Then ask the system where the path really leads: <code>os.path.realpath</code>, <code>fs.realpath</code>, <code>toRealPath</code>.</li>
+      <li><strong>Give the program few rights.</strong> What its user cannot read, a wrong path cannot show.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="checked">
+    <h2 id="checked">Is this right?</h2>
+    <p>The real functions got random folders and names, and this page has to make the same path of them, letter by letter. <a href="https://github.com/cagri-yalcin/walksout#how-it-is-checked">See how it is checked</a>, or <a href="https://github.com/cagri-yalcin/walksout">use it from the command line</a>. All of it is measured on Linux; Windows has rules of its own.</p>
+  </section>
+</main>
+<footer><p>WalksOut is free and open source. Made by <a href="https://github.com/cagri-yalcin">İbrahim Çağrı Yalçın</a>. Nothing you type leaves this page.</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

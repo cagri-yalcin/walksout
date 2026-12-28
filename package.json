@@ -1,0 +1,11 @@
+{
+  "name": "walksout",
+  "version": "0.1.0",
+  "description": "Does the file name leave the folder? What fourteen ways to join two paths make of them.",
+  "type": "module",
+  "bin": { "walksout": "bin/walksout.mjs" },
+  "files": ["bin", "site/join.js"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}
